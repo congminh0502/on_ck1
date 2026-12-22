@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện Tập Trắc Nghiệm GDQP&amp;AN Khối 12 – Cuối Học Kỳ I (64 Câu)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --brand: #1b4332;
+      --brand-hover: #143326;
+      --brand-soft: #e9f5ee;
+      --accent: #b45309;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f7f5;
+      color: #1f2937;
+    }
+    .btn-brand {
+      background-color: var(--brand);
+      color: #ffffff;
+    }
+    .btn-brand:hover {
+      background-color: var(--brand-hover);
+    }
+    .option-btn {
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #2d6a4f;
+      background-color: #f0f9f4;
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#1b4332] text-white shadow-sm sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center font-bold text-amber-300 text-base shrink-0">QP</span>
+        <div>
+          <div class="font-bold text-sm sm:text-base leading-tight">Trắc Nghiệm GDQP&amp;AN 12</div>
+          <div class="text-xs text-emerald-200 leading-tight">Đề cương cuối học kỳ I • 64 câu chuẩn</div>
+        </div>
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="btnNavHome" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white/15 hover:bg-white/25 transition">Luyện tập</button>
+        <button id="btnNavBank" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium hover:bg-white/15 transition">Ngân hàng 64 câu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-7">
+    <!-- VIEW 1: HOME / SETUP -->
+    <section id="viewHome" class="fade-in space-y-5">
+      <!-- Stats Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
+          <div class="text-xs font-medium text-gray-500">Tổng ngân hàng</div>
+          <div class="text-2xl font-bold text-[#1b4332] mt-1">64 câu</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
+          <div class="text-xs font-medium text-gray-500">Đã nắm vững</div>
+          <div id="statMastered" class="text-2xl font-bold text-emerald-600 mt-1">0 / 64</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
+          <div class="text-xs font-medium text-gray-500">Câu cần ôn lại</div>
+          <div id="statWrong" class="text-2xl font-bold text-amber-600 mt-1">0 câu</div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-emerald-100 shadow-sm">
+          <div class="text-xs font-medium text-gray-500">Điểm cao nhất</div>
+          <div id="statBestScore" class="text-2xl font-bold text-indigo-700 mt-1">--</div>
+        </div>
+      </div>
+
+      <!-- Setup Card -->
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 sm:p-6 space-y-5">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-[#1b4332]">Thiết lập bài luyện tập</h1>
+          <p class="text-sm text-gray-600 mt-1">Chọn chế độ, chuyên đề và tùy chỉnh xáo trộn để làm lại nhiều lần đến khi thuộc vững toàn bộ đề cương.</p>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">1. Chế độ làm bài</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="modePracticeBtn" type="button" class="text-left p-4 rounded-xl border-2 border-[#1b4332] bg-[#e9f5ee] transition">
+              <div class="font-bold text-[#1b4332] text-sm sm:text-base">Luyện tập (Xem đáp án ngay)</div>
+              <div class="text-xs text-gray-600 mt-1">Chọn đáp án xong sẽ hiển thị ngay đúng/sai và giải thích chi tiết từng câu.</div>
+            </button>
+            <button id="modeExamBtn" type="button" class="text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-emerald-300 transition">
+              <div class="font-bold text-gray-800 text-sm sm:text-base">Thi thử (Chấm điểm cuối bài)</div>
+              <div class="text-xs text-gray-600 mt-1">Mô phỏng phòng thi có bấm giờ, chấm điểm thang 10 và chữa bài sau khi nộp.</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Topic Selection -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">2. Phạm vi kiến thức</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button type="button" data-topic="all" class="topic-btn px-3.5 py-2.5 rounded-xl border-2 border-[#1b4332] bg-[#e9f5ee] text-[#1b4332] font-semibold text-sm text-left">
+              Tất cả đề cương <span class="block text-xs font-normal text-gray-600">64 câu hỏi</span>
+            </button>
+            <button type="button" data-topic="pknd" class="topic-btn px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm text-left">
+              Phòng không nhân dân <span class="block text-xs font-normal text-gray-500">43 câu hỏi</span>
+            </button>
+            <button type="button" data-topic="luat" class="topic-btn px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm text-left">
+              Luật Sĩ quan &amp; CAND <span class="block text-xs font-normal text-gray-500">21 câu hỏi</span>
+            </button>
+            <button type="button" data-topic="wrong" id="topicWrongBtn" class="topic-btn px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm text-left">
+              Ôn câu hay làm sai <span id="topicWrongCount" class="block text-xs font-normal text-amber-700">0 câu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Count & Toggles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="space-y-2">
+            <label for="selectCount" class="block text-sm font-semibold text-gray-800">3. Số lượng câu hỏi</label>
+            <select id="selectCount" class="w-full rounded-xl border border-gray-300 bg-white px-3.5 py-2.5 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1b4332]">
+              <option value="all">Tất cả câu trong phạm vi đã chọn</option>
+              <option value="15">15 câu (Luyện nhanh)</option>
+              <option value="30">30 câu (Đề vừa)</option>
+              <option value="40">40 câu (Đề thi học kỳ)</option>
+            </select>
+          </div>
+          <div class="space-y-2.5">
+            <span class="block text-sm font-semibold text-gray-800">4. Tùy chọn làm lại</span>
+            <label class="flex items-center gap-2.5 text-sm text-gray-700 cursor-pointer select-none">
+              <input id="chkShuffleQ" type="checkbox" checked class="w-4 h-4 accent-[#1b4332] rounded" />
+              <span>Xáo trộn thứ tự câu hỏi mỗi lượt</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm text-gray-700 cursor-pointer select-none">
+              <input id="chkShuffleOpt" type="checkbox" checked class="w-4 h-4 accent-[#1b4332] rounded" />
+              <span>Xáo trộn vị trí đáp án A, B, C, D</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="homeNotice" class="hidden rounded-xl bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 text-sm"></div>
+
+        <!-- Start Button -->
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <button id="btnStartQuiz" type="button" class="btn-brand px-6 py-3 rounded-xl font-bold text-sm sm:text-base shadow-sm transition cursor-pointer">
+            Bắt đầu làm bài
+          </button>
+          <button id="btnQuickAll" type="button" class="px-5 py-3 rounded-xl font-semibold text-sm border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition">
+            Làm nhanh trọn bộ 64 câu
+          </button>
+        </div>
+      </div>
+
+      <!-- History Section -->
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-[#1b4332]">Lịch sử các lần luyện tập</h2>
+          <button id="btnClearHistory" type="button" class="text-xs font-medium text-red-600 hover:underline hidden">Xóa lịch sử</button>
+        </div>
+        <div id="historyContainer" class="text-sm text-gray-500">
+          Chưa có lượt làm bài nào. Hãy bắt đầu lượt đầu tiên để theo dõi tiến độ của bạn.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ INTERFACE -->
+    <section id="viewQuiz" class="hidden fade-in">
+      <!-- Quiz Top Bar -->
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="quizModeBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#e9f5ee] text-[#1b4332]">Luyện tập</span>
+            <span id="quizProgressText" class="text-sm font-bold text-gray-800">Câu 1 / 64</span>
+            <span id="quizAnsweredText" class="text-xs text-gray-500">(Đã chọn: 0)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quizTimer" class="px-3 py-1 rounded-lg bg-gray-100 text-gray-800 font-mono text-sm font-semibold">00:00</span>
+            <button id="btnToggleNavMobile" type="button" class="lg:hidden px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-semibold text-gray-700 bg-white">
+              Danh sách câu
+            </button>
+            <button id="btnFinishQuiz" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-[#1b4332] transition-all duration-200" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Grid Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+        <!-- Active Question Card -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qTopicBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">Phòng không nhân dân</span>
+              <span id="qOriginalNum" class="text-xs font-medium text-gray-500">Câu gốc #1</span>
+            </div>
+            <button id="btnFlagQuestion" type="button" class="px-3 py-1 rounded-lg border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-amber-50 hover:border-amber-300 transition">
+              Đánh dấu xem lại
+            </button>
+          </div>
+
+          <div id="qText" class="text-base sm:text-lg font-bold text-gray-900 leading-relaxed"></div>
+
+          <!-- Options -->
+          <div id="qOptions" class="space-y-2.5"></div>
+
+          <!-- Immediate Explanation (Practice Mode) -->
+          <div id="qExplanationBox" class="hidden rounded-xl p-4 text-sm leading-relaxed border"></div>
+
+          <!-- Prev / Next Navigation -->
+          <div class="pt-3 border-t border-gray-100 flex items-center justify-between gap-3">
+            <button id="btnPrevQ" type="button" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 font-semibold text-sm hover:bg-gray-50 disabled:opacity-40 transition">
+              ← Câu trước
+            </button>
+            <span class="hidden sm:inline text-xs text-gray-400">Phím tắt: A–D hoặc 1–4 để chọn • ← / → để chuyển câu</span>
+            <button id="btnNextQ" type="button" class="btn-brand px-5 py-2.5 rounded-xl font-semibold text-sm transition">
+              Câu tiếp theo →
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <aside id="quizNavPanel" class="hidden lg:block bg-white rounded-2xl border border-emerald-100 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gray-800">Bảng câu hỏi</h3>
+            <span class="text-xs text-gray-500">Bấm số để nhảy nhanh</span>
+          </div>
+          <div id="quizNavGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div class="mt-3 pt-3 border-t border-gray-100 grid grid-cols-2 gap-1.5 text-xs text-gray-600">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#1b4332] inline-block"></span>Đang xem</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Đúng / Đã chọn</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span>Làm sai</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-amber-500 inline-block"></span>Đánh dấu</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & REVIEW -->
+    <section id="viewResult" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-6 text-center space-y-4">
+        <div id="resGradeBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Hoàn thành bài luyện tập</div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 py-2">
+          <div>
+            <div class="text-xs font-medium text-gray-500 uppercase">Điểm thang 10</div>
+            <div id="resScore10" class="text-5xl font-extrabold text-[#1b4332] mt-1">0.0</div>
+          </div>
+          <div class="h-12 w-px bg-gray-200 hidden sm:block"></div>
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-xs text-gray-500">Số câu đúng</div>
+              <div id="resCorrect" class="text-xl font-bold text-emerald-600">0/0</div>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500">Chính xác</div>
+              <div id="resPercent" class="text-xl font-bold text-indigo-700">0%</div>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500">Thời gian</div>
+              <div id="resDuration" class="text-xl font-bold text-gray-800">00:00</div>
+            </div>
+          </div>
+        </div>
+        <p id="resMessage" class="text-sm text-gray-600 max-w-xl mx-auto"></p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+          <button id="btnRetrySame" type="button" class="btn-brand px-5 py-2.5 rounded-xl font-bold text-sm transition">
+            Làm lại lượt mới (Xáo trộn)
+          </button>
+          <button id="btnRetryWrong" type="button" class="hidden px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-600 hover:bg-amber-700 text-white transition">
+            Ôn ngay các câu vừa làm sai
+          </button>
+          <button id="btnBackHome" type="button" class="px-5 py-2.5 rounded-xl font-semibold text-sm border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition">
+            Về trang thiết lập
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-lg font-bold text-[#1b4332]">Chi tiết bài làm &amp; giải thích</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-review-filter="all" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b4332] text-white">Tất cả</button>
+            <button type="button" data-review-filter="wrong" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">Câu sai / bỏ trống</button>
+            <button type="button" data-review-filter="correct" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">Câu đúng</button>
+            <button type="button" data-review-filter="flagged" class="rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200">Đã đánh dấu</button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: QUESTION BANK / STUDY MODE -->
+    <section id="viewBank" class="hidden fade-in space-y-4">
+      <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-[#1b4332]">Ngân hàng ôn tập 64 câu hỏi</h1>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">Tra cứu nhanh hoặc ẩn đáp án để tự nhẩm lại kiến thức trước khi vào bài thi.</p>
+          </div>
+          <label class="flex items-center gap-2 text-sm font-medium text-gray-700 cursor-pointer select-none bg-emerald-50 px-3.5 py-2 rounded-xl border border-emerald-200">
+            <input id="chkShowBankAnswers" type="checkbox" checked class="w-4 h-4 accent-[#1b4332]" />
+            <span>Hiện đáp án &amp; giải thích</span>
+          </label>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="bankSearch" type="text" placeholder="Tìm kiếm câu hỏi (ví dụ: 112/CP, 424, Đô đốc, 19/08)..." class="flex-1 rounded-xl border border-gray-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1b4332]" />
+          <select id="bankTopicFilter" class="rounded-xl border border-gray-300 px-3.5 py-2 text-sm font-medium text-gray-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#1b4332]">
+            <option value="all">Tất cả chuyên đề (64)</option>
+            <option value="pknd">Phòng không nhân dân (43)</option>
+            <option value="luat">Luật Sĩ quan &amp; CAND (21)</option>
+          </select>
+        </div>
+      </div>
+      <div id="bankList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-gray-900">Xác nhận</h3>
+      <p id="modalBody" class="text-sm text-gray-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="btnModalCancel" type="button" class="px-4 py-2 rounded-xl border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50">Hủy</button>
+        <button id="btnModalConfirm" type="button" class="btn-brand px-4 py-2 rounded-xl text-sm font-bold">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-emerald-100 bg-white py-3 px-4 text-center text-xs text-gray-500">
+    Đề cương ôn tập cuối học kỳ I môn Giáo dục Quốc phòng &amp; An ninh Khối 12 • Lưu tiến độ tự động trên trình duyệt
+  </footer>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào sau đây <em>sai</em> với yêu cầu cụ thể của ngụy trang, sơ tán và phòng tránh?", "options": [{"key": "A", "text": "Kết hợp kinh tế với quốc phòng trong xây dựng công trình phòng tránh."}, {"key": "B", "text": "Chủ yếu dựa vào sự đảm bảo về tài chính của nhà nước."}, {"key": "C", "text": "Nhà nước và nhân dân cùng làm, lấy lực lượng nhân dân tại chỗ là chính."}, {"key": "D", "text": "Tận dụng lợi thế địa hình tự nhiên để tổ chức phòng tránh."}], "answer": "B", "explanation": "Yêu cầu cụ thể của công tác ngụy trang, sơ tán và phòng tránh là \"Nhà nước và nhân dân cùng làm, lấy lực lượng nhân dân tại chỗ là chính\", không dựa chủ yếu vào tài chính Nhà nước."}, {"id": 2, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay nghệ thuật tác chiến?", "options": [{"key": "A", "text": "Không phụ thuộc vào không gian, thời gian tiến hành, có thể tiến công cả ngày và đêm."}, {"key": "B", "text": "Có thể tiến công từ xa, ngoài vùng trời, vùng đất của quốc gia."}, {"key": "C", "text": "Có thể tiến công từ xa, ngoài vùng trời, vùng biển của quốc gia."}, {"key": "D", "text": "Có thể tiến công từ xa, ngoài vùng trời, vùng cao của quốc gia."}], "answer": "C", "explanation": "Theo SGK GDQP&amp;AN 12, nghệ thuật tác chiến hiện nay có xu hướng tiến công từ xa, ngoài phạm vi biên giới, vùng trời, vùng biển của quốc gia."}, {"id": 3, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Chính phủ ra Nghị định 112/CP về việc tổ chức công tác phòng không nhân dân vào ngày tháng năm nào?", "options": [{"key": "A", "text": "07/1963."}, {"key": "B", "text": "07/1964."}, {"key": "C", "text": "20/03/1963."}, {"key": "D", "text": "07/1965."}], "answer": "A", "explanation": "Ngày 25/07/1963, Hội đồng Chính phủ nước Việt Nam Dân chủ Cộng hòa ban hành Nghị định số 112/CP về việc tổ chức công tác phòng không nhân dân."}, {"id": 4, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Quy mô lớn nhất về tiến công đường không của Mĩ với Miền Bắc nước ta vào thời gian nào?", "options": [{"key": "A", "text": "Từ 05/08/1964 đến 30/08/1964."}, {"key": "B", "text": "Từ 04/03/1974 đến 03/04/1975."}, {"key": "C", "text": "Từ 18/12/1972 đến 29/12/1972."}, {"key": "D", "text": "Từ 18/03/1974 đến 27/03/1975."}], "answer": "C", "explanation": "Từ 18/12/1972 đến 29/12/1972, đế quốc Mĩ mở cuộc tập kích chiến lược đường không bằng B-52 quy mô lớn nhất vào Hà Nội, Hải Phòng và miền Bắc (chiến dịch 12 ngày đêm)."}, {"id": 5, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay về nghệ thuật tác chiến?", "options": [{"key": "A", "text": "Tiến công trực tiếp, chủ yếu trên vùng trời của quốc gia."}, {"key": "B", "text": "Tiến công vào vùng biển của một quốc gia."}, {"key": "C", "text": "Có thể tiến công từ xa, ngoài vùng biển của quốc gia."}, {"key": "D", "text": "Tiến công chủ yếu vào biển, đảo quốc gia."}], "answer": "C", "explanation": "Nghệ thuật tác chiến đường không hiện đại cho phép phóng vũ khí công nghệ cao tiến công từ xa, ngoài phạm vi vùng biển, vùng trời của quốc gia đối phương."}, {"id": 6, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong giai đoạn hiện nay, nếu xảy ra chiến tranh, công tác phòng không cần lưu ý một trong những đặc điểm gì?", "options": [{"key": "A", "text": "Địch sử dụng hạn chế các loại vũ khí hiện đại để tiến công xâm lược."}, {"key": "B", "text": "Khả năng địch sẽ sử dụng vũ khí hạt nhân để tiến công xâm lược."}, {"key": "C", "text": "Địch sẽ chủ yếu sử dụng các loại vũ khí điện tử hiện đại."}, {"key": "D", "text": "Địch sẽ sử dụng các loại vũ khí công nghệ cao để tiến công xâm lược."}], "answer": "D", "explanation": "Trong chiến tranh hiện đại, đặc điểm nổi bật cần lưu ý là địch sẽ sử dụng rộng rãi các loại vũ khí công nghệ cao để tiến công đường không xâm lược."}, {"id": 7, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong công tác phòng không nhân dân, lực lượng nào sau đây làm nòng cốt?", "options": [{"key": "A", "text": "Lực lượng phòng không, không quân của các xã, phường."}, {"key": "B", "text": "Bộ đội phòng không, không quân của quân đội."}, {"key": "C", "text": "Lực lượng phòng không, không quân của các tỉnh, thành phố."}, {"key": "D", "text": "Lực lượng phòng không của các địa phương."}], "answer": "D", "explanation": "Theo Nghị định 65/2002/NĐ-CP và Thông tư 118/2004/TT-BQP, công tác PKND do toàn dân tiến hành, trong đó lực lượng phòng không địa phương (bộ đội địa phương và dân quân tự vệ) làm nòng cốt."}, {"id": 8, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Một trong những yêu cầu của khắc phục hậu quả trong công tác phòng không nhân dân là:", "options": [{"key": "A", "text": "Tích cực chủ động, kịp thời để giảm bớt thiệt hại, ổn định đời sống."}, {"key": "B", "text": "Khắc phục nhanh hậu quả và tổ chức rời khỏi nơi sơ tán."}, {"key": "C", "text": "Khắc phục hậu quả dựa trên cơ sở nhà nước đầu tư."}, {"key": "D", "text": "Chủ động đánh địch và khắc phục hậu quả nơi sơ tán."}], "answer": "A", "explanation": "Khắc phục hậu quả phải tiến hành tích cực, chủ động, khẩn trương và kịp thời nhằm giảm nhẹ thiệt hại về người, tài sản và nhanh chóng ổn định đời sống nhân dân."}, {"id": 9, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Phương thức phổ biến tiến hành tiến công đường không hiện nay của địch như thế nào?", "options": [{"key": "A", "text": "Tiến công trực tiếp."}, {"key": "B", "text": "Đánh trực tiếp."}, {"key": "C", "text": "Đánh gần."}, {"key": "D", "text": "Tiến công từ xa."}], "answer": "D", "explanation": "Phương thức phổ biến của tiến công đường không hiện nay là tiến công từ xa bằng tên lửa hành trình, bom đạn có điều khiển chính xác để hạn chế tổn thất cho lực lượng địch."}, {"id": 10, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay của vũ khí trang bị như thế nào?", "options": [{"key": "A", "text": "Tương đối hiện đại nhưng có độ chính xác tuyệt đối."}, {"key": "B", "text": "Bố trí cố định để bảo đảm an toàn trước đối phương."}, {"key": "C", "text": "Tàng hình, tầm bắn xa, độ chính xác cao, sức công phá mạnh."}, {"key": "D", "text": "Tàng hình, tầm bắn ngắn nhưng có độ chính xác cao."}], "answer": "C", "explanation": "Vũ khí trang bị công nghệ cao ngày càng phát triển theo hướng tàng hình, tầm bắn xa, độ chính xác cao và sức công phá lớn."}, {"id": 11, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Ở Việt Nam, “Ngày hội toàn dân bảo vệ an ninh Tổ quốc” là ngày nào?", "options": [{"key": "A", "text": "19/08."}, {"key": "B", "text": "22/12."}, {"key": "C", "text": "30/04."}, {"key": "D", "text": "15/08."}], "answer": "A", "explanation": "Theo Quyết định số 521/QĐ-TTg của Thủ tướng Chính phủ, ngày 19/08 hằng năm (ngày truyền thống Công an nhân dân) là “Ngày hội toàn dân bảo vệ an ninh Tổ quốc”."}, {"id": 12, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào sau đây <em>sai</em> với phương châm của công tác phòng không nhân dân trong tình hình mới?", "options": [{"key": "A", "text": "Chủ động sẵn sàng xử lí mọi tình huống."}, {"key": "B", "text": "Lấy đánh trả là chính, phòng tránh là quan trọng."}, {"key": "C", "text": "Lấy phòng, tránh là chính."}, {"key": "D", "text": "Toàn dân – toàn diện – tích cực chủ động."}], "answer": "B", "explanation": "Phương châm đúng của công tác PKND là “Toàn dân – toàn diện – tích cực chủ động, lấy phòng, tránh là chính, đánh trả là quan trọng”, ngược lại với phương án B."}, {"id": 13, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Một trong những nội dung chủ trương biện pháp công tác phòng không trong thời kì chống Mĩ là:", "options": [{"key": "A", "text": "Lực lượng phòng không phải chủ động đánh trả nhanh, kiên quyết và hiệu quả."}, {"key": "B", "text": "Lực lượng quân đội phải chủ động đánh trả nhanh, kiên quyết và hiệu quả."}, {"key": "C", "text": "Chủ động phòng tránh, đánh trả mang tính chủ động tích cực và kiên quyết."}, {"key": "D", "text": "Chủ động tích cực và kiên quyết trong phòng tránh, đánh trả hiệu quả."}], "answer": "C", "explanation": "Trong kháng chiến chống Mĩ, chủ trương biện pháp công tác phòng không kết hợp chặt chẽ giữa chủ động phòng tránh với đánh trả mang tính chủ động, tích cực và kiên quyết."}, {"id": 14, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Một trong những nội dung khái niệm về công tác phòng không nhân dân là:", "options": [{"key": "A", "text": "Dùng các biện pháp hiệu quả nhất của nhân dân nhằm đối phó với cuộc tiến công bằng quân sự của địch."}, {"key": "B", "text": "Tổng hợp các biện pháp và hoạt động quân sự nhằm đối phó với cuộc tiến công bằng đường không của địch."}, {"key": "C", "text": "Sử dụng các biện pháp và hoạt động của quân đội nhân dân nhằm đối phó với cuộc tiến công bằng máy bay của địch."}, {"key": "D", "text": "Tổng hợp các biện pháp và hoạt động của quần chúng nhân dân nhằm đối phó với cuộc tiến công bằng đường không của địch."}], "answer": "D", "explanation": "Phòng không nhân dân là tổng hợp các biện pháp và hoạt động của quần chúng nhân dân nhằm đối phó hiệu quả với các cuộc tiến công bằng đường không của địch."}, {"id": 15, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, nội dung nào sau đây <em>không</em> đúng về đặc điểm công tác phòng không nhân dân?", "options": [{"key": "A", "text": "Phải phối hợp chặt chẽ các lực lượng vũ trang, lực lượng phòng không 3 thứ quân."}, {"key": "B", "text": "Vừa đánh địch vừa tiến hành chiến tranh bảo vệ tổ quốc."}, {"key": "C", "text": "Vừa đối phó với địch trên không, vừa sẵn sàng đối phó với địch mặt đất."}, {"key": "D", "text": "Gắn liền với xây dựng và bảo vệ tổ quốc, chế độ XHCN."}], "answer": "B", "explanation": "Các phương án A, C, D là đặc điểm đúng của công tác PKND trong tình hình mới; phương án B diễn đạt sai logic vì đánh địch chính là nội dung của chiến tranh bảo vệ Tổ quốc."}, {"id": 16, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Công tác phòng không nhân dân (PKND) lấy hoạt động nào là chính?", "options": [{"key": "A", "text": "Đánh trả tốt, khắc phục hậu quả nhanh, giảm bớt tổn thất."}, {"key": "B", "text": "Coi trọng công tác phòng ngừa, khắc phục hậu quả."}, {"key": "C", "text": "Sơ tán, phòng tránh khắc phục hậu quả, giảm bớt tổn thất."}, {"key": "D", "text": "Đánh trả quân địch ngay từ đầu để giảm bớt tổn thất."}], "answer": "C", "explanation": "Với phương châm lấy phòng tránh là chính, hoạt động trọng tâm của công tác PKND là sơ tán, phòng tránh và khắc phục hậu quả nhằm giảm bớt tối đa tổn thất."}, {"id": 17, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, công tác phòng không có yêu cầu gì?", "options": [{"key": "A", "text": "Bí mật, bất ngờ, chuẩn bị có trọng tâm trọng điểm."}, {"key": "B", "text": "Phát huy khả năng chiến đấu phòng không của nhân dân các địa phương."}, {"key": "C", "text": "Quân đội phải thường xuyên luyện tập các phương án chiến đấu."}, {"key": "D", "text": "Phải chuẩn bị, luyện tập kĩ lưỡng các phương án phòng không nhân dân."}], "answer": "D", "explanation": "Một yêu cầu cơ bản của công tác PKND trong tình hình mới là phải tổ chức chuẩn bị chu đáo, luyện tập và diễn tập kĩ lưỡng các phương án phòng không nhân dân ngay trong thời bình."}, {"id": 18, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào <em>không</em> phải là hạn chế khi tiến hành tiến công đường không của địch?", "options": [{"key": "A", "text": "Khó tiến công các mục tiêu vì chất lượng của vũ khí hạn chế."}, {"key": "B", "text": "Phải nắm chắc thông tin về mục tiêu."}, {"key": "C", "text": "Khó tiến công các mục tiêu nhỏ và mục tiêu di động, cơ động."}, {"key": "D", "text": "Tốn kém về tài chính, số vũ khí công nghệ cao có hạn."}], "answer": "A", "explanation": "Địch sử dụng vũ khí công nghệ cao có chất lượng và độ chính xác rất lớn nên phương án A không phải hạn chế; hạn chế thực tế của địch là phụ thuộc thông tin mục tiêu, khó đánh mục tiêu nhỏ cơ động và rất tốn kém."}, {"id": 19, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, nếu xảy ra chiến tranh, mức độ quyết liệt như thế nào?", "options": [{"key": "A", "text": "Quyết liệt tăng theo thời gian, nhất là những ngày cuối chiến tranh."}, {"key": "B", "text": "Quyết liệt ngay từ những ngày đầu chiến tranh."}, {"key": "C", "text": "Tính quyết liệt tăng dần theo thời gian xảy ra chiến tranh."}, {"key": "D", "text": "Mức độ quyết liệt phụ thuộc vào khả năng bảo đảm chiến tranh."}], "answer": "B", "explanation": "Do địch sử dụng vũ khí công nghệ cao tiến công ồ ạt, bất ngờ ngay từ đầu nên chiến tranh hiện đại sẽ diễn ra vô cùng quyết liệt ngay từ những ngày đầu."}, {"id": 20, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Phòng không nhân dân (PKND) chủ yếu do lực lượng nào tiến hành?", "options": [{"key": "A", "text": "Đông đảo quần chúng nhân dân."}, {"key": "B", "text": "Nhân dân trong khu vực trọng điểm."}, {"key": "C", "text": "Quân đội nhân dân Việt Nam."}, {"key": "D", "text": "Lực lượng phòng không nhân dân."}], "answer": "A", "explanation": "Phòng không nhân dân mang tính nhân dân rộng rãi, chủ yếu do đông đảo quần chúng nhân dân tiến hành dưới sự lãnh đạo của Đảng và điều hành của Nhà nước."}, {"id": 21, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Lựa chọn nào <em>sai</em> so với nội dung của công tác phòng không nhân dân?", "options": [{"key": "A", "text": "Tăng cường tuyên truyền giáo dục nhận thức, kiến thức phòng không nhân dân."}, {"key": "B", "text": "Toàn dân phải liên tục luyện tập các phương án chiến đấu."}, {"key": "C", "text": "Tổ chức thông báo, báo động kịp thời."}, {"key": "D", "text": "Tăng cường tập luyện sơ tán phòng tránh, cứu thương, phòng chữa cháy."}], "answer": "B", "explanation": "Quần chúng nhân dân tập trung vào nâng cao nhận thức, thông báo báo động, sơ tán phòng tránh, cứu thương, phòng cháy chữa cháy và khắc phục hậu quả, không phải liên tục luyện tập các phương án chiến đấu."}, {"id": 22, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào sau đây <em>sai</em> với yêu cầu chung của ngụy trang, sơ tán và phòng tránh?", "options": [{"key": "A", "text": "Ổn định sản xuất và đời sống nhân dân."}, {"key": "B", "text": "Đảm bảo an toàn nơi sơ tán, phân tán."}, {"key": "C", "text": "Không hoang mang, rối loạn xã hội nơi sơ tán."}, {"key": "D", "text": "Phải tạo ra mục tiêu mới nơi sơ tán."}], "answer": "D", "explanation": "Yêu cầu chung của sơ tán, phân tán là tuyệt đối <em>không</em> tạo ra mục tiêu mới để tránh bị trinh sát địch phát hiện và đánh phá."}, {"id": 23, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào <em>không</em> phải là thủ đoạn trong tiến công đường không của địch?", "options": [{"key": "A", "text": "Trinh sát nắm chắc mục tiêu, nghi binh, tác chiến điện tử mạnh."}, {"key": "B", "text": "Máy bay, vũ khí, phương tiện đột nhập ở độ cao thấp."}, {"key": "C", "text": "Đánh đêm để tạo bất ngờ."}, {"key": "D", "text": "Đánh lâu dài làm tê liệt sức chiến đấu của đối phương."}], "answer": "D", "explanation": "Tiến công đường không bằng vũ khí công nghệ cao rất tốn kém nên địch chủ trương đánh nhanh, đánh ngắn, chớp nhoáng chứ không muốn đánh kéo dài."}, {"id": 24, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Lực lượng nào giữ vai trò nòng cốt của lực lượng vũ trang nhân dân trong sự nghiệp bảo vệ an ninh quốc gia và giữ gìn trật tự, an toàn xã hội của Nhà nước Việt Nam?", "options": [{"key": "A", "text": "Quân đội nhân dân."}, {"key": "B", "text": "Bộ đội chủ lực."}, {"key": "C", "text": "Dân quân tự vệ."}, {"key": "D", "text": "Công an nhân dân."}], "answer": "D", "explanation": "Theo Luật Công an nhân dân, Công an nhân dân giữ vai trò nòng cốt của lực lượng vũ trang nhân dân trong sự nghiệp bảo vệ an ninh quốc gia và giữ gìn trật tự, an toàn xã hội."}, {"id": 25, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong hệ thống chức vụ của sĩ quan Quân đội nhân dân Việt Nam, các chức vụ: chỉ huy trưởng, chính ủy Bộ chỉ huy quân sự, Bộ chỉ huy bộ đội biên phòng cấp tỉnh thành phố trực thuộc trung ương sẽ tương đương với?", "options": [{"key": "A", "text": "Đại đội trưởng."}, {"key": "B", "text": "Trung đoàn trưởng."}, {"key": "C", "text": "Sư đoàn trưởng."}, {"key": "D", "text": "Lữ đoàn trưởng."}], "answer": "C", "explanation": "Theo Luật Sĩ quan QĐNDVN, Chỉ huy trưởng, Chính ủy Bộ chỉ huy quân sự và Bộ chỉ huy Bộ đội biên phòng cấp tỉnh, thành phố trực thuộc Trung ương tương đương chức vụ Sư đoàn trưởng."}, {"id": 26, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Nội dung nào dưới đây <em>không</em> phản ánh đúng nguyên tắc tổ chức và hoạt động của Công an nhân dân Việt Nam?", "options": [{"key": "A", "text": "Đặt dưới sự chỉ huy, quản lí trực tiếp của Bộ trưởng Bộ Quốc phòng."}, {"key": "B", "text": "Đặt dưới sự thống lĩnh của Chủ tịch nước."}, {"key": "C", "text": "Tổ chức tập trung, thống nhất theo cấp hành chính từ trung ương đến cơ sở."}, {"key": "D", "text": "Đảng lãnh đạo tuyệt đối, trực tiếp về mọi mặt."}], "answer": "A", "explanation": "Công an nhân dân đặt dưới sự chỉ huy, quản lí trực tiếp của <em>Bộ trưởng Bộ Công an</em> (không phải Bộ trưởng Bộ Quốc phòng)."}, {"id": 27, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong quân đội nhân dân Việt Nam, nhóm ngành sĩ quan chỉ huy, tham mưu là?", "options": [{"key": "A", "text": "Sĩ quan thuộc lực lượng dự bị động viên, được quản lí tại cơ quan quân sự địa phương."}, {"key": "B", "text": "Sĩ quan đảm nhiệm công tác Đảng, công tác chính trị trong quân đội."}, {"key": "C", "text": "Sĩ quan tại ngũ được cử đến công tác ở cơ quan, tổ chức ngoài quân đội."}, {"key": "D", "text": "Sĩ quan đảm nhiệm công tác tác chiến, huấn luyện, xây dựng lực lượng trong quân đội."}], "answer": "D", "explanation": "Theo Luật Sĩ quan QĐNDVN, sĩ quan chỉ huy, tham mưu là những sĩ quan đảm nhiệm công tác tác chiến, huấn luyện và xây dựng lực lượng trong quân đội."}, {"id": 28, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong hệ thống cấp bậc quân hàm của sĩ quan quân đội nhân dân Việt Nam, cấp phó đô đốc Hải quân tương đương với?", "options": [{"key": "A", "text": "Trung tướng."}, {"key": "B", "text": "Thiếu tướng."}, {"key": "C", "text": "Đại tướng."}, {"key": "D", "text": "Thượng tướng."}], "answer": "A", "explanation": "Hệ thống cấp bậc tướng Hải quân tương đương: Chuẩn Đô đốc = Thiếu tướng; Phó Đô đốc = Trung tướng; Đô đốc = Thượng tướng."}, {"id": 29, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong quân đội nhân dân Việt Nam, sĩ quan dự bị là?", "options": [{"key": "A", "text": "Sĩ quan đảm nhiệm công tác Đảng, công tác chính trị trong quân đội."}, {"key": "B", "text": "Sĩ quan thuộc lực lượng dự bị động viên, được quản lí tại cơ quan quân sự địa phương."}, {"key": "C", "text": "Sĩ quan đảm nhiệm công tác chiến đấu, huấn luyện, xây dựng lực lượng trong quân đội."}, {"key": "D", "text": "Sĩ quan tại ngũ được cử đến công tác ở cơ quan, tổ chức ngoài quân đội."}], "answer": "B", "explanation": "Sĩ quan dự bị là sĩ quan thuộc lực lượng dự bị động viên, được đăng kí và quản lí tại cơ quan quân sự địa phương để sẵn sàng động viên khi có lệnh."}, {"id": 30, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Hạ sĩ quan, chiến sĩ phục vụ có thời hạn trong công an nhân dân Việt Nam được hiểu là công dân Việt Nam?", "options": [{"key": "A", "text": "Có trình độ chuyên môn kĩ thuật, hoạt động trong công an, được nhà nước phong hàm."}, {"key": "B", "text": "Được tuyển dụng vào làm việc trong công an, nhưng không được phong cấp bậc hàm."}, {"key": "C", "text": "Được tuyển chọn vào phục vụ trong công an, thời hạn 3 năm; được phong cấp bậc hàm."}, {"key": "D", "text": "Được tuyển chọn, đào tạo, huấn luyện và hoạt động trong lĩnh vực nghiệp vụ công an."}], "answer": "C", "explanation": "Theo SGK GDQP&amp;AN 12 (dẫn Luật CAND 2005), hạ sĩ quan, chiến sĩ phục vụ có thời hạn được tuyển chọn phục vụ thời hạn 3 năm và được phong cấp bậc hàm (lưu ý: Luật CAND 2018 hiện hành quy định là 24 tháng)."}, {"id": 31, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong quân đội nhân dân Việt Nam, nhóm ngành sĩ quan hậu cần là các sĩ quan đảm nhiệm?", "options": [{"key": "A", "text": "Công tác hậu cần trong quân đội."}, {"key": "B", "text": "Công tác kĩ thuật trong quân đội."}, {"key": "C", "text": "Công tác tác chiến, huấn luyện, xây dựng lực lượng."}, {"key": "D", "text": "Công tác Đảng, công tác chính trị trong quân đội."}], "answer": "A", "explanation": "Nhóm ngành sĩ quan hậu cần trong QĐNDVN là những sĩ quan đảm nhiệm công tác bảo đảm hậu cần (quân nhu, quân y, doanh trại, vận tải, xăng dầu...) trong quân đội."}, {"id": 32, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Đội ngũ sĩ quan Quân đội nhân dân Việt Nam đặt dưới sự chỉ huy, quản lí trực tiếp của?", "options": [{"key": "A", "text": "Chủ tịch nước."}, {"key": "B", "text": "Thủ tướng Chính phủ."}, {"key": "C", "text": "Bộ trưởng Bộ Quốc phòng."}, {"key": "D", "text": "Chủ tịch Quốc hội."}], "answer": "C", "explanation": "Đội ngũ sĩ quan QĐNDVN đặt dưới sự thống lĩnh của Chủ tịch nước, sự quản lí thống nhất của Chính phủ và sự chỉ huy, quản lí trực tiếp của Bộ trưởng Bộ Quốc phòng."}, {"id": 33, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào sau đây <em>không</em> đúng so với 5 nội dung chính công tác phòng không nhân dân?", "options": [{"key": "A", "text": "Tổ chức khắc phục hậu quả."}, {"key": "B", "text": "Tổ chức đánh trả và phục vụ chiến đấu."}, {"key": "C", "text": "Xây dựng các tổ chức chính trị - xã hội vững mạnh."}, {"key": "D", "text": "Tổ chức trinh sát, thông báo, báo động."}], "answer": "C", "explanation": "5 nội dung chính của công tác PKND gồm: tuyên truyền giáo dục; tổ chức trinh sát, thông báo, báo động; tổ chức ngụy trang, sơ tán phòng tránh; tổ chức đánh trả và phục vụ chiến đấu; tổ chức khắc phục hậu quả."}, {"id": 34, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Phòng không nhân dân (PKND) phải được tiến hành như thế nào?", "options": [{"key": "A", "text": "Chuẩn bị chu đáo, luyện tập, diễn tập thường xuyên trong thời chiến."}, {"key": "B", "text": "Chuẩn bị tốt, thường xuyên luyện tập, diễn tập trong tháng thời bình."}, {"key": "C", "text": "Tổ chức, chuẩn bị chu đáo, luyện tập, diễn tập ngay trong thời bình."}, {"key": "D", "text": "Tổ chức khẩn trương, luyện tập, diễn tập ngay trong thời bình."}], "answer": "C", "explanation": "Công tác PKND phải được tổ chức, chuẩn bị chu đáo, luyện tập và diễn tập ngay từ trong thời bình để không bị động, bất ngờ khi chiến tranh xảy ra."}, {"id": 35, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Một trong những yêu cầu cụ thể của sơ tán, phân tán trong công tác phòng không nhân dân là:", "options": [{"key": "A", "text": "Kết hợp giữa đánh địch trên không và đánh địch trên bộ."}, {"key": "B", "text": "Kết hợp giữa thô sơ và hiện đại trong tổ chức ngụy trang."}, {"key": "C", "text": "Kết hợp giữa sơ tán và tổ chức ngụy trang nơi sơ tán."}, {"key": "D", "text": "Kết hợp giữa đánh trả của quân đội và của nhân dân."}], "answer": "B", "explanation": "Theo giáo trình GDQP&amp;AN 12, yêu cầu cụ thể của sơ tán, phân tán, ngụy trang phòng tránh gồm kết hợp thô sơ với hiện đại trong tổ chức ngụy trang, tận dụng địa hình tự nhiên và kết hợp kinh tế với quốc phòng."}, {"id": 36, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Tính chất của công tác phòng không nhân dân trong tình hình mới là gì?", "options": [{"key": "A", "text": "Tính chất hiện đại, tính chất toàn diện trong chiến tranh."}, {"key": "B", "text": "Tính chất toàn diện, tính nhân dân trong chiến tranh."}, {"key": "C", "text": "Tính chất nhân dân, tính chất quần chúng trong chiến tranh."}, {"key": "D", "text": "Tính chất nhân dân, tính hiện đại trong chiến tranh."}], "answer": "B", "explanation": "Công tác PKND trong tình hình mới mang sâu sắc hai tính chất cơ bản: tính nhân dân (huy động toàn dân tham gia) và tính toàn diện (triển khai trên mọi lĩnh vực, các cấp, các ngành)."}, {"id": 37, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Một trong những mục đích của công tác phòng không nhân dân là:", "options": [{"key": "A", "text": "Bảo vệ mục tiêu trọng yếu về kinh tế của đất nước."}, {"key": "B", "text": "Bảo đảm an toàn cho nhân dân, bảo vệ mục tiêu quan trọng của đất nước."}, {"key": "C", "text": "Bảo vệ mục tiêu chiến lược về quân sự và kinh tế của đất nước."}, {"key": "D", "text": "Bảo vệ mục tiêu trọng yếu về quốc phòng của đất nước."}], "answer": "B", "explanation": "Mục đích bao trùm của công tác PKND là bảo đảm an toàn cho tính mạng, tài sản của nhân dân và bảo vệ các mục tiêu quan trọng của đất nước trước đòn tiến công đường không của địch."}, {"id": 38, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Công tác phòng không nhân dân trong tình hình mới có yêu cầu gì?", "options": [{"key": "A", "text": "Nhà nước làm là chính và phát huy sức mạnh của tổng hợp của toàn dân, các cấp, các ngành."}, {"key": "B", "text": "Nhà nước và nhân dân cùng làm, phát huy sức mạnh của các cấp, các ngành."}, {"key": "C", "text": "Nhà nước phát huy sức mạnh của tổng hợp của các cấp, các ngành."}, {"key": "D", "text": "Nhà nước và nhân dân cùng làm, phát huy sức mạnh của tổng hợp của toàn dân, các cấp, các ngành."}], "answer": "D", "explanation": "Công tác PKND đòi hỏi phương châm “Nhà nước và nhân dân cùng làm”, phát huy tối đa sức mạnh tổng hợp của toàn dân, các cấp và các ngành."}, {"id": 39, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào sai so với yêu cầu của sơ tán, phòng tránh trong công tác phòng không nhân dân?", "options": [{"key": "A", "text": "Bí mật sơ tán, phân tán."}, {"key": "B", "text": "Phòng tránh tại chỗ bằng công sự, hầm hào, ngụy trang nghi binh."}, {"key": "C", "text": "Liên tục thay đổi địa điểm sơ tán, phân tán để đảm bảo bí mật."}, {"key": "D", "text": "Chuẩn bị trước kế hoạch phòng tránh, khắc phục hậu quả."}], "answer": "C", "explanation": "Địa điểm sơ tán cần được chuẩn bị sẵn theo kế hoạch và bảo đảm ổn định đời sống, sản xuất; việc liên tục thay đổi địa điểm sẽ gây xáo trộn, mất an toàn và dễ lộ mục tiêu."}, {"id": 40, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, khi xảy ra chiến tranh, tiến công của địch có đặc điểm gì?", "options": [{"key": "A", "text": "Thời gian tiến công có thể ngắn nhưng khốc liệt và tàn phá lớn."}, {"key": "B", "text": "Tiến công liên tục từ xa vào lực lượng vũ trang của ta."}, {"key": "C", "text": "Tiến công liên tục, dài ngày vào các mục tiêu cố định."}, {"key": "D", "text": "Tiến công chớp nhoáng, đánh nhanh, thắng nhanh bằng đường bộ."}], "answer": "A", "explanation": "Với vũ khí công nghệ cao có sức công phá và độ chính xác lớn, các cuộc tiến công đường không hiện đại thường diễn ra trong thời gian ngắn nhưng vô cùng khốc liệt và tàn phá nặng nề."}, {"id": 41, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Công tác phòng không nhân dân do ai lãnh đạo, điều hành?", "options": [{"key": "A", "text": "Đảng lãnh đạo, Nhà nước điều hành thống nhất tập trung ở từng địa phương."}, {"key": "B", "text": "Dưới sự lãnh đạo của Đảng, quân đội điều hành một cách thống nhất và tập trung."}, {"key": "C", "text": "Đảng lãnh đạo, Nhà nước điều hành thống nhất tập trung của lực lượng phòng không quốc gia."}, {"key": "D", "text": "Dưới sự lãnh đạo của Đảng, điều hành thống nhất tập trung của nhà nước từ trung ương đến địa phương."}], "answer": "D", "explanation": "Theo Nghị định 65/2002/NĐ-CP, công tác PKND đặt dưới sự lãnh đạo của Đảng và sự điều hành thống nhất, tập trung của Nhà nước từ trung ương đến địa phương."}, {"id": 42, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, công tác phòng không nhân dân có đặc điểm gì?", "options": [{"key": "A", "text": "Vừa đối phó với địch trên bộ, vừa đánh bọn phản động nội địa."}, {"key": "B", "text": "Vừa đối phó với địch bên trong, vừa dẹp bạo loạn."}, {"key": "C", "text": "Vừa đối phó với địch trên không, vừa sẵn sàng đối phó với bọn phản động nội địa gây bạo loạn lật đổ."}, {"key": "D", "text": "Vừa đối phó với địch trên bộ, vừa đối phó với địch trên không."}], "answer": "C", "explanation": "Do địch thường kết hợp tiến công đường không từ bên ngoài với phá hoại từ bên trong, công tác PKND phải vừa đối phó địch trên không, vừa sẵn sàng đối phó bọn phản động nội địa gây bạo loạn lật đổ."}, {"id": 43, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Nội dung nào <em>không</em> phải là thủ đoạn trong tiến công đường không của địch?", "options": [{"key": "A", "text": "Sử dụng tổng hợp các loại phương tiện vũ khí để tiến công."}, {"key": "B", "text": "Vũ khí đánh từ nhiều hướng vào nhiều mục tiêu cùng một lúc."}, {"key": "C", "text": "Đánh đêm, đánh ác liệt từng đợt lớn kết hợp đánh nhỏ liên tục."}, {"key": "D", "text": "Đánh lẻ, dài ngày, chủ yếu diễn ra trên mặt đất."}], "answer": "D", "explanation": "Tiến công đường không của địch sử dụng tổng hợp vũ khí hiện đại, đánh từ nhiều hướng, kết hợp đánh đợt lớn và đánh đêm; không phải đánh lẻ dài ngày trên mặt đất."}, {"id": 44, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Vì sao công tác phòng không phải bao gồm cả sơ tán, phòng tránh và sẵn sàng đánh trả?", "options": [{"key": "A", "text": "Để giữ gìn lực lượng ta càng đánh càng vững mạnh."}, {"key": "B", "text": "Vừa chủ động đánh địch bảo toàn tiềm lực, vừa sơ tán phòng tránh để hạn chế tổn thất, giữ vững sản xuất, ổn định đời sống nhân dân."}, {"key": "C", "text": "Phòng tránh, sơ tán để tạo điều kiện cho đánh trả có hiệu quả."}, {"key": "D", "text": "Bảo vệ tài sản của nhân dân, sẵn sàng chi viện cho chiến trường."}], "answer": "B", "explanation": "Hai mặt phòng tránh và đánh trả bổ sung chặt chẽ cho nhau: vừa chủ động đánh địch bảo toàn tiềm lực, vừa sơ tán phòng tránh để hạn chế tổn thất, giữ vững sản xuất và ổn định đời sống nhân dân."}, {"id": 45, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Phương thức phổ biến tiến hành tiến công đường không hiện nay, các vũ khí, phương tiện của địch hoạt động như thế nào?", "options": [{"key": "A", "text": "Bay thấp với các phương tiện tàng hình, hoạt động liên tục ngày đêm."}, {"key": "B", "text": "Bay cao với các phương tiện tàng hình, hoạt động liên tục ban ngày."}, {"key": "C", "text": "Bay thấp với các phương tiện hiện đại, hoạt động liên tục ban đêm."}, {"key": "D", "text": "Hoạt động liên tục trong các khu vực quan trọng."}], "answer": "A", "explanation": "Phương tiện tiến công đường không hiện đại của địch thường sử dụng công nghệ tàng hình, bay ở độ cao thấp để tránh radar phát hiện và hoạt động liên tục cả ngày lẫn đêm."}, {"id": 46, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay về nghệ thuật tác chiến?", "options": [{"key": "A", "text": "Không trực tiếp chiếm đất, không áp đặt về chính trị."}, {"key": "B", "text": "Trực tiếp chiếm đất để áp đặt về chính trị."}, {"key": "C", "text": "Có thể không trực tiếp chiếm đất, nhưng áp đặt về chính trị."}, {"key": "D", "text": "Có thể trực tiếp chiếm đất để áp đặt về quân sự."}], "answer": "C", "explanation": "Xu hướng nghệ thuật tác chiến đường không hiện đại có thể không cần đưa bộ binh trực tiếp chiếm đất mà dùng sức mạnh hỏa lực ép đối phương phải chấp nhận áp đặt về chính trị."}, {"id": 47, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Tổng số máy bay của đế quốc Mĩ do lực lượng phòng không Dân quân tự vệ bắn rơi ở Miền Bắc từ năm 1964–1972 là bao nhiêu?", "options": [{"key": "A", "text": "425 chiếc."}, {"key": "B", "text": "426 chiếc."}, {"key": "C", "text": "427 chiếc."}, {"key": "D", "text": "424 chiếc."}], "answer": "D", "explanation": "Theo số liệu lịch sử trong SGK GDQP&amp;AN 12, từ năm 1964 đến 1972, hỏa lực phòng không của lực lượng Dân quân tự vệ miền Bắc đã bắn rơi 424 máy bay các loại của đế quốc Mĩ."}, {"id": 48, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong hệ thống cấp bậc quân hàm của sĩ quan Quân đội nhân dân Việt Nam, cấp chuẩn đô đốc Hải quân tương đương với?", "options": [{"key": "A", "text": "Thượng tướng."}, {"key": "B", "text": "Trung tướng."}, {"key": "C", "text": "Đại tướng."}, {"key": "D", "text": "Thiếu tướng."}], "answer": "D", "explanation": "Theo Luật Sĩ quan QĐNDVN, cấp bậc Chuẩn Đô đốc Hải quân tương đương với cấp bậc Thiếu tướng."}, {"id": 49, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Thủ đoạn kết hợp tiến hành tiến công đường không của địch là gì?", "options": [{"key": "A", "text": "Đánh mạnh từ bên trong kết hợp với răn đe quân sự bên ngoài."}, {"key": "B", "text": "Kết hợp tiến công hỏa lực với các hoạt động lật đổ, khủng bố và phá hoại từ bên trong nước đối phương."}, {"key": "C", "text": "Chống phá về chính trị là chủ yếu kết hợp răn đe quân sự."}, {"key": "D", "text": "Kết hợp vừa đánh vừa đàm; vừa đánh vừa giữ đất."}], "answer": "B", "explanation": "Khi tiến công đường không, địch thường kết hợp chặt chẽ giữa tiến công hỏa lực từ bên ngoài với các hoạt động lật đổ, khủng bố, bạo loạn và phá hoại từ bên trong nước đối phương."}, {"id": 50, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Nhà nước <em>không</em> phong cấp bậc hàm nào dưới đây cho các sĩ quan, hạ sĩ quan chuyên môn kĩ thuật trong công an nhân dân Việt Nam?", "options": [{"key": "A", "text": "Cấp úy."}, {"key": "B", "text": "Cấp hạ sĩ quan."}, {"key": "C", "text": "Cấp tướng."}, {"key": "D", "text": "Cấp tá."}], "answer": "C", "explanation": "Theo Luật Công an nhân dân, hệ thống cấp bậc hàm của sĩ quan, hạ sĩ quan chuyên môn kĩ thuật chỉ gồm cấp hạ sĩ quan, cấp úy và cấp tá (cao nhất là Thượng tá), không có cấp tướng."}, {"id": 51, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Từ năm 1964–1972, đế quốc Mĩ tiến hành tiến công đường không Miền Bắc nước ta nhằm mục đích gì?", "options": [{"key": "A", "text": "Phá hoại và thủ tiêu chế độ XHCN ở Miền Bắc nước ta."}, {"key": "B", "text": "Phá hoại tiềm lực kinh tế, quốc phòng của ta, ngăn chặn sự chi viện của hậu phương cho tiền tuyến."}, {"key": "C", "text": "Chia rẽ khối đoàn kết của nhân dân hai miền, làm mất đi sự chi viện của Miền Bắc cho Miền Nam."}, {"key": "D", "text": "Phá hoại tiềm lực kinh tế của ta, ngăn chặn sự chi viện của các nước XHCN cho VN."}], "answer": "B", "explanation": "Mục đích chiến lược của đế quốc Mĩ trong hai cuộc chiến tranh phá hoại miền Bắc (1964–1972) là phá hoại tiềm lực kinh tế, quốc phòng và ngăn chặn sự chi viện của hậu phương lớn miền Bắc cho tiền tuyến miền Nam."}, {"id": 52, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay về nghệ thuật tác chiến?", "options": [{"key": "A", "text": "Tiến công từ bên trong có sự chi viện từ biên giới, vùng trời."}, {"key": "B", "text": "Có thể tiến công từ xa, ngoài phạm vi biên giới, vùng trời."}, {"key": "C", "text": "Có thể tiến công đánh chiếm biên giới, vùng trời."}, {"key": "D", "text": "Tiến công từ biên giới trên bộ và vùng trời."}], "answer": "B", "explanation": "Xu hướng phát triển hiện nay của nghệ thuật tác chiến là tiến công từ xa, ngoài phạm vi biên giới, vùng trời và vùng biển của quốc gia đối phương."}, {"id": 53, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Xu hướng phát triển hiện nay về lực lượng như thế nào?", "options": [{"key": "A", "text": "Tinh gọn, đa năng, cơ cấu hợp lí, cân đối, có khả năng tác chiến độc lập."}, {"key": "B", "text": "Có khả năng đánh thắng đối phương trong cuộc chiến tranh với quy mô lớn."}, {"key": "C", "text": "Tổ chức chặt chẽ, cơ cấu đủ lớn, có khả năng tác chiến lớn."}, {"key": "D", "text": "Đa năng, số lượng cao, có khả năng đánh những trận lớn."}], "answer": "A", "explanation": "Xu hướng xây dựng lực lượng tác chiến hiện đại hướng tới tinh gọn, đa năng, có cơ cấu hợp lí, cân đối và đủ khả năng tác chiến độc lập hiệu quả."}, {"id": 54, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Chủ trương biện pháp công tác phòng không trong thời kì chống Mĩ tiến hành với hình thức nào?", "options": [{"key": "A", "text": "Tập trung bảo toàn lực lượng, tạo thời cơ đánh trả tốt."}, {"key": "B", "text": "Chủ động phòng ngừa, khắc phục hậu quả."}, {"key": "C", "text": "Kiên quyết bảo vệ, chủ động tiến công."}, {"key": "D", "text": "Chủ động sơ tán, phòng tránh; Kiên quyết đánh trả."}], "answer": "D", "explanation": "Trong thời kì chống Mĩ cứu nước, công tác phòng không nhân dân được triển khai theo hình thức kết hợp chặt chẽ giữa chủ động sơ tán, phòng tránh và kiên quyết đánh trả địch."}, {"id": 55, "topic": "pknd", "topicLabel": "Phòng không nhân dân", "question": "Trong tình hình mới, Nghị định 65/2002/NĐ-CP của Chính phủ thay thế Nghị định 112/CP về việc tổ chức công tác phòng không nhân dân ra ngày nào?", "options": [{"key": "A", "text": "01 - 10 - 2002"}, {"key": "B", "text": "01 - 8 - 2002"}, {"key": "C", "text": "01 - 7 - 2002"}, {"key": "D", "text": "01 - 9 - 2002"}], "answer": "C", "explanation": "Ngày 01/07/2002, Chính phủ ban hành Nghị định số 65/2002/NĐ-CP về công tác phòng không nhân dân (thay thế Nghị định 112/CP năm 1963)."}, {"id": 56, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong quân đội nhân dân Việt Nam, sĩ quan biệt phái là gì?", "options": [{"key": "A", "text": "Sĩ quan tại ngũ được cử đến công tác ở cơ quan, tổ chức ngoài quân đội."}, {"key": "B", "text": "Sĩ quan đảm nhiệm công tác Đảng, công tác chính trị trong quân đội."}, {"key": "C", "text": "Sĩ quan đảm nhiệm công tác tác chiến, huấn luyện, xây dựng lực lượng trong quân đội."}, {"key": "D", "text": "Sĩ quan thuộc lực lượng dự bị động viên, được quản lí tại cơ quan quân sự địa phương."}], "answer": "A", "explanation": "Theo Luật Sĩ quan QĐNDVN, sĩ quan biệt phái là sĩ quan tại ngũ được cử đến công tác tại cơ quan, tổ chức ngoài quân đội theo yêu cầu nhiệm vụ quốc phòng."}, {"id": 57, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong hệ thống chức vụ của sĩ quan Quân đội nhân dân Việt Nam, các chức vụ: chỉ huy trưởng, chính trị viên Ban chỉ huy quân sự huyện, quận, thị xã, thành phố trực thuộc tỉnh sẽ tương đương với?", "options": [{"key": "A", "text": "Trung đoàn trưởng."}, {"key": "B", "text": "Sư đoàn trưởng."}, {"key": "C", "text": "Lữ đoàn trưởng."}, {"key": "D", "text": "Đại đội trưởng."}], "answer": "A", "explanation": "Theo Luật Sĩ quan QĐNDVN, Chỉ huy trưởng, Chính trị viên Ban chỉ huy quân sự cấp huyện, quận, thị xã, thành phố thuộc tỉnh có chức vụ tương đương Trung đoàn trưởng."}, {"id": 58, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Nội dung nào dưới đây <em>không</em> phản ánh đúng quyền lợi của sĩ quan, hạ sĩ quan, chiến sĩ công an nhân dân Việt Nam?", "options": [{"key": "A", "text": "Có quyền công dân theo quy định của Hiến pháp, Pháp luật."}, {"key": "B", "text": "Được bảo đảm về chế độ chính sách ưu đãi phù hợp tính chất hoạt động đặc thù."}, {"key": "C", "text": "Được đào tạo, bồi dưỡng về chính trị, chuyên môn, nghiệp vụ, pháp luật."}, {"key": "D", "text": "Con em của sĩ quan, hạ sĩ quan công an sẽ được tuyển thẳng vào các trường đại học."}], "answer": "D", "explanation": "Pháp luật Việt Nam không có quy định con em của sĩ quan, hạ sĩ quan công an được tuyển thẳng vào các trường đại học."}, {"id": 59, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Sĩ quan, hạ sĩ quan nghiệp vụ công an nhân dân Việt Nam được hiểu là công dân Việt Nam?", "options": [{"key": "A", "text": "Có trình độ chuyên môn kĩ thuật, hoạt động trong công an, được nhà nước phong hàm."}, {"key": "B", "text": "Được tuyển chọn vào phục vụ trong công an, thời hạn 3 năm; được phong cấp bậc hàm."}, {"key": "C", "text": "Được tuyển dụng vào làm việc trong công an, nhưng không được phong cấp bậc hàm."}, {"key": "D", "text": "Được tuyển chọn, đào tạo, huấn luyện và hoạt động trong lĩnh vực nghiệp vụ công an."}], "answer": "D", "explanation": "Theo Luật Công an nhân dân, sĩ quan, hạ sĩ quan nghiệp vụ là công dân Việt Nam được tuyển chọn, đào tạo, huấn luyện và hoạt động trong các lĩnh vực nghiệp vụ của CAND."}, {"id": 60, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong quân đội nhân dân Việt Nam, nhóm ngành sĩ quan chính trị là?", "options": [{"key": "A", "text": "Sĩ quan đảm nhiệm công tác Đảng, công tác chính trị trong quân đội."}, {"key": "B", "text": "Sĩ quan tại ngũ được cử đến công tác ở cơ quan, tổ chức ngoài quân đội."}, {"key": "C", "text": "Sĩ quan thuộc lực lượng dự bị động viên, được quản lí tại cơ quan quân sự địa phương."}, {"key": "D", "text": "Sĩ quan đảm nhiệm công tác chiến đấu, huấn luyện, xây dựng lực lượng trong quân đội."}], "answer": "A", "explanation": "Nhóm ngành sĩ quan chính trị là những sĩ quan đảm nhiệm công tác Đảng, công tác chính trị nhằm giữ vững bản chất cách mạng và sức mạnh chiến đấu của quân đội."}, {"id": 61, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Sĩ quan, hạ sĩ quan chuyên môn kĩ thuật trong công an nhân dân Việt Nam được hiểu là công dân Việt Nam?", "options": [{"key": "A", "text": "Được tuyển chọn vào phục vụ trong công an, thời hạn 3 năm; được phong cấp bậc hàm."}, {"key": "B", "text": "Có trình độ chuyên môn kĩ thuật, hoạt động trong công an, được nhà nước phong hàm."}, {"key": "C", "text": "Được tuyển dụng vào làm việc trong công an, nhưng không được phong cấp bậc hàm."}, {"key": "D", "text": "Được tuyển chọn, đào tạo, huấn luyện và hoạt động trong lĩnh vực nghiệp vụ công an."}], "answer": "B", "explanation": "Sĩ quan, hạ sĩ quan chuyên môn kĩ thuật là công dân Việt Nam có trình độ chuyên môn kĩ thuật, hoạt động trong CAND và được Nhà nước phong, thăng cấp bậc hàm chuyên môn kĩ thuật."}, {"id": 62, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Nội dung nào dưới đây <em>không</em> phản ánh đúng chức năng của Công an nhân dân Việt Nam?", "options": [{"key": "A", "text": "Trực tiếp tham gia đánh bại các thế lực ngoại xâm, bảo vệ nền độc lập của Tổ quốc."}, {"key": "B", "text": "Tham mưu cho Đảng, Nhà nước về bảo vệ an ninh quốc gia, giữ gìn trật tự an toàn xã hội."}, {"key": "C", "text": "Thực hiện thống nhất quản lí về bảo vệ an ninh quốc gia, giữ gìn trật tự, an toàn xã hội."}, {"key": "D", "text": "Đấu tranh phòng, chống âm mưu, hoạt động của các thế lực thù địch, các loại tội phạm."}], "answer": "A", "explanation": "Trực tiếp chiến đấu đánh bại các thế lực ngoại xâm là chức năng nòng cốt của Quân đội nhân dân Việt Nam; Công an nhân dân giữ vai trò nòng cốt về an ninh quốc gia và trật tự, an toàn xã hội."}, {"id": 63, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Trong hệ thống cấp bậc quân hàm của sĩ quan quân đội nhân dân Việt Nam, cấp đô đốc Hải quân tương đương với?", "options": [{"key": "A", "text": "Trung tướng."}, {"key": "B", "text": "Thượng tướng."}, {"key": "C", "text": "Đại tướng."}, {"key": "D", "text": "Thiếu tướng."}], "answer": "B", "explanation": "Theo Luật Sĩ quan QĐNDVN, cấp bậc Đô đốc Hải quân tương đương với cấp bậc Thượng tướng."}, {"id": 64, "topic": "luat", "topicLabel": "Luật Sĩ quan & CAND", "question": "Đội ngũ sĩ quan công an nhân dân Việt Nam đặt dưới sự thống lĩnh của?", "options": [{"key": "A", "text": "Chủ tịch nước."}, {"key": "B", "text": "Chủ tịch Quốc hội."}, {"key": "C", "text": "Bộ trưởng Bộ Công an."}, {"key": "D", "text": "Thủ tướng Chính phủ."}], "answer": "A", "explanation": "Theo Hiến pháp và Luật Công an nhân dân, Chủ tịch nước thống lĩnh lực lượng vũ trang nhân dân (bao gồm cả Quân đội nhân dân và Công an nhân dân)."}];
+    const STORAGE_KEY = 'gdqp12_quiz_state_v1';
+
+    // Persistent user progress
+    let savedProgress = {
+      masteredIds: [],
+      wrongIds: [],
+      history: []
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            savedProgress.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+            savedProgress.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
+            savedProgress.history = Array.isArray(parsed.history) ? parsed.history : [];
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProgress));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // App State
+    let config = {
+      mode: 'practice', // 'practice' | 'exam'
+      topic: 'all',     // 'all' | 'pknd' | 'luat' | 'wrong'
+      count: 'all',
+      shuffleQ: true,
+      shuffleOpt: true
+    };
+
+    let session = {
+      active: false,
+      questions: [],
+      currentIndex: 0,
+      answers: {},      // index -> selected display letter ('A'|'B'|'C'|'D')
+      flags: {},        // index -> boolean
+      elapsedSec: 0,
+      timerId: null,
+      reviewFilter: 'all'
+    };
+
+    let modalCallback = null;
+
+    // Helpers
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function stopTimer() {
+      if (session.timerId !== null) {
+        clearInterval(session.timerId);
+        session.timerId = null;
+      }
+    }
+
+    function showModal(title, body, confirmText, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('btnModalConfirm').textContent = confirmText;
+      modalCallback = onConfirm;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+    }
+
+    function hideModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    function switchView(viewId) {
+      ['viewHome', 'viewQuiz', 'viewResult', 'viewBank'].forEach(function(id) {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      const homeBtn = document.getElementById('btnNavHome');
+      const bankBtn = document.getElementById('btnNavBank');
+      if (viewId === 'viewBank') {
+        bankBtn.classList.add('bg-white/15');
+        homeBtn.classList.remove('bg-white/15');
+      } else {
+        homeBtn.classList.add('bg-white/15');
+        bankBtn.classList.remove('bg-white/15');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Home Rendering
+    function renderHome() {
+      document.getElementById('statMastered').textContent = savedProgress.masteredIds.length + ' / 64';
+      document.getElementById('statWrong').textContent = savedProgress.wrongIds.length + ' câu';
+      document.getElementById('topicWrongCount').textContent = savedProgress.wrongIds.length + ' câu';
+
+      if (savedProgress.history.length > 0) {
+        let best = 0;
+        savedProgress.history.forEach(function(h) {
+          if (h.score10 > best) best = h.score10;
+        });
+        document.getElementById('statBestScore').textContent = best.toFixed(1) + ' đ';
+      } else {
+        document.getElementById('statBestScore').textContent = '--';
+      }
+
+      // Render history
+      const container = document.getElementById('historyContainer');
+      const clearBtn = document.getElementById('btnClearHistory');
+      if (savedProgress.history.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = 'Chưa có lượt làm bài nào. Hãy bắt đầu lượt đầu tiên để theo dõi tiến độ của bạn.';
+      } else {
+        clearBtn.classList.remove('hidden');
+        const rows = savedProgress.history.slice(0, 10).map(function(item) {
+          const modeLabel = item.mode === 'exam' ? 'Thi thử' : 'Luyện tập';
+          return '<tr class="border-b border-gray-100">' +
+            '<td class="py-2 pr-2 text-gray-600">' + item.date + '</td>' +
+            '<td class="py-2 px-2"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-800">' + modeLabel + '</span></td>' +
+            '<td class="py-2 px-2 font-bold text-[#1b4332]">' + item.score10.toFixed(1) + ' / 10</td>' +
+            '<td class="py-2 px-2 text-gray-700">' + item.correct + '/' + item.total + '</td>' +
+            '<td class="py-2 pl-2 text-right text-gray-500 font-mono">' + item.duration + '</td>' +
+          '</tr>';
+        }).join('');
+        container.innerHTML =
+          '<div class="overflow-x-auto"><table class="w-full text-left text-xs sm:text-sm">' +
+          '<thead><tr class="border-b border-gray-200 text-gray-500">' +
+          '<th class="py-2 pr-2">Thời gian</th><th class="py-2 px-2">Chế độ</th><th class="py-2 px-2">Điểm</th><th class="py-2 px-2">Đúng</th><th class="py-2 pl-2 text-right">Thời lượng</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+    }
+
+    function updateSetupUI() {
+      const pBtn = document.getElementById('modePracticeBtn');
+      const eBtn = document.getElementById('modeExamBtn');
+      if (config.mode === 'practice') {
+        pBtn.className = 'text-left p-4 rounded-xl border-2 border-[#1b4332] bg-[#e9f5ee] transition';
+        eBtn.className = 'text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-emerald-300 transition';
+      } else {
+        eBtn.className = 'text-left p-4 rounded-xl border-2 border-[#1b4332] bg-[#e9f5ee] transition';
+        pBtn.className = 'text-left p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-emerald-300 transition';
+      }
+
+      document.querySelectorAll('.topic-btn').forEach(function(btn) {
+        const isSel = btn.getAttribute('data-topic') === config.topic;
+        if (isSel) {
+          btn.className = 'topic-btn px-3.5 py-2.5 rounded-xl border-2 border-[#1b4332] bg-[#e9f5ee] text-[#1b4332] font-semibold text-sm text-left';
+        } else {
+          btn.className = 'topic-btn px-3.5 py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 font-semibold text-sm text-left hover:border-emerald-300';
+        }
+      });
+    }
+
+    // Build Quiz Session
+    function startQuiz(overrideList) {
+      const notice = document.getElementById('homeNotice');
+      notice.classList.add('hidden');
+
+      let pool = [];
+      if (Array.isArray(overrideList) && overrideList.length > 0) {
+        pool = overrideList.slice();
+      } else {
+        if (config.topic === 'all') {
+          pool = RAW_QUESTIONS.slice();
+        } else if (config.topic === 'pknd') {
+          pool = RAW_QUESTIONS.filter(function(q) { return q.topic === 'pknd'; });
+        } else if (config.topic === 'luat') {
+          pool = RAW_QUESTIONS.filter(function(q) { return q.topic === 'luat'; });
+        } else if (config.topic === 'wrong') {
+          pool = RAW_QUESTIONS.filter(function(q) { return savedProgress.wrongIds.indexOf(q.id) !== -1; });
+          if (pool.length === 0) {
+            notice.textContent = 'Bạn chưa có câu nào làm sai để ôn lại. Hãy chọn "Tất cả đề cương" hoặc một chuyên đề để bắt đầu nhé!';
+            notice.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+
+      if (config.shuffleQ) {
+        pool = shuffleArray(pool);
+      }
+
+      if (!overrideList && config.count !== 'all') {
+        const limit = parseInt(config.count, 10);
+        if (!isNaN(limit) && limit > 0) {
+          pool = pool.slice(0, Math.min(limit, pool.length));
+        }
+      }
+
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const prepared = pool.map(function(q) {
+        let opts = q.options.map(function(o) {
+          return { text: o.text, isCorrect: o.key === q.answer };
+        });
+        if (config.shuffleOpt) {
+          opts = shuffleArray(opts);
+        }
+        let correctDisplayKey = 'A';
+        const displayOptions = opts.map(function(o, idx) {
+          const k = LETTERS[idx];
+          if (o.isCorrect) correctDisplayKey = k;
+          return { key: k, text: o.text, isCorrect: o.isCorrect };
+        });
+        return {
+          id: q.id,
+          topic: q.topic,
+          topicLabel: q.topicLabel,
+          question: q.question,
+          options: displayOptions,
+          correctKey: correctDisplayKey,
+          explanation: q.explanation
+        };
+      });
+
+      stopTimer();
+      session = {
+        active: true,
+        questions: prepared,
+        currentIndex: 0,
+        answers: {},
+        flags: {},
+        elapsedSec: 0,
+        timerId: null,
+        reviewFilter: 'all'
+      };
+
+      document.getElementById('quizModeBadge').textContent = config.mode === 'exam' ? 'Thi thử' : 'Luyện tập';
+      document.getElementById('quizTimer').textContent = '00:00';
+      session.timerId = setInterval(function() {
+        session.elapsedSec += 1;
+        document.getElementById('quizTimer').textContent = formatTime(session.elapsedSec);
+      }, 1000);
+
+      switchView('viewQuiz');
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderQuestion() {
+      const q = session.questions[session.currentIndex];
+      const total = session.questions.length;
+      const answeredCount = Object.keys(session.answers).length;
+
+      document.getElementById('quizProgressText').textContent = 'Câu ' + (session.currentIndex + 1) + ' / ' + total;
+      document.getElementById('quizAnsweredText').textContent = '(Đã chọn: ' + answeredCount + ')';
+      document.getElementById('quizProgressBar').style.width = Math.round(((session.currentIndex + 1) / total) * 100) + '%';
+
+      document.getElementById('qTopicBadge').textContent = q.topicLabel;
+      document.getElementById('qOriginalNum').textContent = 'Câu gốc #' + q.id;
+      document.getElementById('qText').innerHTML = q.question;
+
+      const flagBtn = document.getElementById('btnFlagQuestion');
+      if (session.flags[session.currentIndex]) {
+        flagBtn.textContent = 'Đã đánh dấu ★';
+        flagBtn.className = 'px-3 py-1 rounded-lg border border-amber-400 bg-amber-50 text-xs font-bold text-amber-800 transition';
+      } else {
+        flagBtn.textContent = 'Đánh dấu xem lại';
+        flagBtn.className = 'px-3 py-1 rounded-lg border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-amber-50 hover:border-amber-300 transition';
+      }
+
+      const selectedKey = session.answers[session.currentIndex] || null;
+      const isPracticeRevealed = config.mode === 'practice' && selectedKey !== null;
+
+      const optsContainer = document.getElementById('qOptions');
+      optsContainer.innerHTML = '';
+
+      q.options.forEach(function(opt) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let classes = 'option-btn w-full text-left p-3.5 rounded-xl border-2 flex items-start gap-3 text-sm sm:text-base ';
+        let badgeClasses = 'w-7 h-7 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ';
+
+        if (isPracticeRevealed) {
+          btn.disabled = true;
+          if (opt.key === q.correctKey) {
+            classes += 'border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold';
+            badgeClasses += 'bg-emerald-600 text-white';
+          } else if (opt.key === selectedKey) {
+            classes += 'border-red-500 bg-red-50 text-red-900';
+            badgeClasses += 'bg-red-500 text-white';
+          } else {
+            classes += 'border-gray-200 bg-gray-50 text-gray-500 opacity-75';
+            badgeClasses += 'bg-gray-200 text-gray-600';
+          }
+        } else {
+          if (opt.key === selectedKey) {
+            classes += 'border-[#1b4332] bg-[#e9f5ee] text-[#1b4332] font-semibold';
+            badgeClasses += 'bg-[#1b4332] text-white';
+          } else {
+            classes += 'border-gray-200 bg-white text-gray-800';
+            badgeClasses += 'bg-gray-100 text-gray-700';
+          }
+        }
+
+        btn.className = classes;
+        btn.innerHTML = '<span class="' + badgeClasses + '">' + opt.key + '</span><span class="pt-0.5 leading-snug">' + opt.text + '</span>';
+        btn.addEventListener('click', function() {
+          selectOption(opt.key);
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      // Explanation box in practice mode
+      const expBox = document.getElementById('qExplanationBox');
+      if (isPracticeRevealed) {
+        const isCorrect = selectedKey === q.correctKey;
+        expBox.classList.remove('hidden');
+        if (isCorrect) {
+          expBox.className = 'rounded-xl p-4 text-sm leading-relaxed border border-emerald-200 bg-emerald-50 text-emerald-950';
+          expBox.innerHTML = '<div class="font-bold text-emerald-800 mb-1">Chính xác! Đáp án đúng là ' + q.correctKey + '.</div><div>' + q.explanation + '</div>';
+        } else {
+          expBox.className = 'rounded-xl p-4 text-sm leading-relaxed border border-red-200 bg-red-50 text-red-950';
+          expBox.innerHTML = '<div class="font-bold text-red-800 mb-1">Chưa đúng. Bạn chọn ' + selectedKey + ', đáp án đúng là ' + q.correctKey + '.</div><div>' + q.explanation + '</div>';
+        }
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrevQ').disabled = session.currentIndex === 0;
+      const nextBtn = document.getElementById('btnNextQ');
+      if (session.currentIndex === total - 1) {
+        nextBtn.textContent = 'Xem kết quả →';
+      } else {
+        nextBtn.textContent = 'Câu tiếp theo →';
+      }
+    }
+
+    function selectOption(key) {
+      if (!session.active) return;
+      if (config.mode === 'practice' && session.answers[session.currentIndex]) return;
+      session.answers[session.currentIndex] = key;
+      renderQuestion();
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('quizNavGrid');
+      grid.innerHTML = '';
+      session.questions.forEach(function(q, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(idx + 1);
+        const ans = session.answers[idx];
+        const flagged = !!session.flags[idx];
+        let cls = 'h-9 rounded-lg text-xs font-bold transition ';
+
+        if (idx === session.currentIndex) {
+          cls += 'bg-[#1b4332] text-white ring-2 ring-offset-1 ring-[#1b4332] ';
+        } else if (ans) {
+          if (config.mode === 'practice') {
+            cls += (ans === q.correctKey)
+              ? 'bg-emerald-500 text-white '
+              : 'bg-red-500 text-white ';
+          } else {
+            cls += 'bg-emerald-600 text-white ';
+          }
+        } else {
+          cls += 'bg-gray-100 text-gray-700 hover:bg-gray-200 ';
+        }
+
+        if (flagged) {
+          cls += 'border-2 border-amber-500 ';
+        }
+        btn.className = cls;
+        btn.addEventListener('click', function() {
+          session.currentIndex = idx;
+          renderQuestion();
+          renderNavGrid();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function requestFinishQuiz() {
+      const total = session.questions.length;
+      const answered = Object.keys(session.answers).length;
+      if (answered < total) {
+        showModal(
+          'Nộp bài ngay bây giờ?',
+          'Bạn mới hoàn thành ' + answered + '/' + total + ' câu. Các câu chưa chọn sẽ được tính là sai. Bạn có chắc muốn nộp bài không?',
+          'Nộp bài',
+          finalizeQuiz
+        );
+      } else {
+        finalizeQuiz();
+      }
+    }
+
+    function finalizeQuiz() {
+      stopTimer();
+      session.active = false;
+
+      const total = session.questions.length;
+      let correctCount = 0;
+      const sessionWrongQuestions = [];
+
+      session.questions.forEach(function(q, idx) {
+        const chosen = session.answers[idx] || null;
+        if (chosen === q.correctKey) {
+          correctCount += 1;
+          if (savedProgress.masteredIds.indexOf(q.id) === -1) {
+            savedProgress.masteredIds.push(q.id);
+          }
+          savedProgress.wrongIds = savedProgress.wrongIds.filter(function(id) { return id !== q.id; });
+        } else {
+          sessionWrongQuestions.push(q);
+          if (savedProgress.wrongIds.indexOf(q.id) === -1) {
+            savedProgress.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      const score10 = total > 0 ? (correctCount / total) * 10 : 0;
+      const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const durText = formatTime(session.elapsedSec);
+
+      const now = new Date();
+      const dateStr = String(now.getDate()).padStart(2, '0') + '/' +
+        String(now.getMonth() + 1).padStart(2, '0') + ' ' +
+        String(now.getHours()).padStart(2, '0') + ':' +
+        String(now.getMinutes()).padStart(2, '0');
+
+      savedProgress.history.unshift({
+        date: dateStr,
+        mode: config.mode,
+        score10: Math.round(score10 * 10) / 10,
+        correct: correctCount,
+        total: total,
+        duration: durText
+      });
+      if (savedProgress.history.length > 20) {
+        savedProgress.history = savedProgress.history.slice(0, 20);
+      }
+      saveProgress();
+
+      // Update Result UI
+      document.getElementById('resScore10').textContent = score10.toFixed(1);
+      document.getElementById('resCorrect').textContent = correctCount + '/' + total;
+      document.getElementById('resPercent').textContent = percent + '%';
+      document.getElementById('resDuration').textContent = durText;
+
+      const badge = document.getElementById('resGradeBadge');
+      const msg = document.getElementById('resMessage');
+      if (percent >= 90) {
+        badge.textContent = 'Xuất sắc • Sẵn sàng thi học kỳ';
+        badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        msg.textContent = 'Bạn đã nắm rất chắc kiến thức đề cương GDQP&AN 12. Hãy xem lại nhanh vài câu chưa chắc chắn nếu có.';
+      } else if (percent >= 70) {
+        badge.textContent = 'Khá tốt • Tiếp tục phát huy';
+        badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800';
+        msg.textContent = 'Kết quả rất khả quan! Bạn chỉ cần bấm nút ôn lại các câu vừa làm sai để đạt điểm tối đa.';
+      } else {
+        badge.textContent = 'Cần ôn tập thêm';
+        badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+        msg.textContent = 'Hãy đọc kỹ phần giải thích bên dưới và dùng tính năng "Ôn ngay các câu vừa làm sai" để ghi nhớ nhanh hơn.';
+      }
+
+      const retryWrongBtn = document.getElementById('btnRetryWrong');
+      if (sessionWrongQuestions.length > 0) {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = 'Ôn ngay ' + sessionWrongQuestions.length + ' câu vừa làm sai';
+      } else {
+        retryWrongBtn.classList.add('hidden');
+      }
+
+      session.reviewFilter = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+      switchView('viewResult');
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll('.rev-filter-btn').forEach(function(btn) {
+        const isSel = btn.getAttribute('data-review-filter') === session.reviewFilter;
+        btn.className = isSel
+          ? 'rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1b4332] text-white'
+          : 'rev-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200';
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('reviewList');
+      container.innerHTML = '';
+      let shown = 0;
+
+      session.questions.forEach(function(q, idx) {
+        const chosen = session.answers[idx] || null;
+        const isCorrect = chosen === q.correctKey;
+        const isFlagged = !!session.flags[idx];
+
+        if (session.reviewFilter === 'wrong' && isCorrect) return;
+        if (session.reviewFilter === 'correct' && !isCorrect) return;
+        if (session.reviewFilter === 'flagged' && !isFlagged) return;
+
+        shown += 1;
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border p-4 space-y-2.5 ' + (isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30');
+
+        const statusBadge = isCorrect
+          ? '<span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800">Đúng</span>'
+          : '<span class="px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-800">' + (chosen ? 'Sai (Chọn ' + chosen + ')' : 'Chưa chọn') + '</span>';
+
+        const optsHtml = q.options.map(function(o) {
+          let rowCls = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm ';
+          if (o.key === q.correctKey) {
+            rowCls += 'bg-emerald-100 text-emerald-950 font-bold border border-emerald-300';
+          } else if (o.key === chosen) {
+            rowCls += 'bg-red-100 text-red-900 border border-red-300 line-through';
+          } else {
+            rowCls += 'text-gray-600';
+          }
+          return '<div class="' + rowCls + '">' + o.key + '. ' + o.text + '</div>';
+        }).join('');
+
+        card.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="text-xs font-bold text-gray-500">Câu ' + (idx + 1) + ' (Câu gốc #' + q.id + ' • ' + q.topicLabel + ')</span>' +
+            statusBadge +
+          '</div>' +
+          '<div class="font-bold text-sm sm:text-base text-gray-900">' + q.question + '</div>' +
+          '<div class="space-y-1">' + optsHtml + '</div>' +
+          '<div class="text-xs sm:text-sm text-gray-700 bg-white rounded-lg p-3 border border-gray-200">' +
+            '<strong class="text-[#1b4332]">Giải thích:</strong> ' + q.explanation +
+          '</div>';
+        container.appendChild(card);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = '<div class="text-center py-6 text-sm text-gray-500">Không có câu hỏi nào trong mục lọc này.</div>';
+      }
+    }
+
+    // Bank / Study View
+    function renderBank() {
+      const query = document.getElementById('bankSearch').value.trim().toLowerCase();
+      const topic = document.getElementById('bankTopicFilter').value;
+      const showAns = document.getElementById('chkShowBankAnswers').checked;
+      const container = document.getElementById('bankList');
+      container.innerHTML = '';
+
+      const filtered = RAW_QUESTIONS.filter(function(q) {
+        if (topic !== 'all' && q.topic !== topic) return false;
+        if (!query) return true;
+        const plainQ = q.question.replace(/<[^>]+>/g, '').toLowerCase();
+        const plainOpts = q.options.map(function(o) { return o.text.toLowerCase(); }).join(' ');
+        return plainQ.indexOf(query) !== -1 || plainOpts.indexOf(query) !== -1 || ('câu ' + q.id).indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-xl p-6 text-center text-sm text-gray-500 border border-gray-200">Không tìm thấy câu hỏi phù hợp.</div>';
+        return;
+      }
+
+      filtered.forEach(function(q) {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl border border-emerald-100 shadow-sm p-4 sm:p-5 space-y-2.5';
+        const optsHtml = q.options.map(function(o) {
+          const isAns = showAns && o.key === q.answer;
+          const cls = isAns
+            ? 'px-3 py-1.5 rounded-lg text-sm bg-emerald-50 border border-emerald-300 text-emerald-950 font-bold'
+            : 'px-3 py-1 rounded-lg text-sm text-gray-700';
+          return '<div class="' + cls + '">' + o.key + '. ' + o.text + '</div>';
+        }).join('');
+
+        const expHtml = showAns
+          ? '<div class="text-xs sm:text-sm bg-[#f4f8f5] rounded-lg p-3 text-gray-700 border border-emerald-100"><strong class="text-[#1b4332]">Đáp án ' + q.answer + ':</strong> ' + q.explanation + '</div>'
+          : '';
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-bold text-sm text-[#1b4332]">Câu ' + q.id + '</span>' +
+            '<span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-600">' + q.topicLabel + '</span>' +
+          '</div>' +
+          '<div class="font-bold text-sm sm:text-base text-gray-900">' + q.question + '</div>' +
+          '<div class="space-y-1">' + optsHtml + '</div>' +
+          expHtml;
+        container.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    function initEvents() {
+      function goHomeSafely() {
+        if (session.active) {
+          showModal(
+            'Thoát bài đang làm?',
+            'Tiến độ lượt làm bài hiện tại chưa được nộp. Bạn có muốn quay về trang thiết lập không?',
+            'Quay về',
+            function() {
+              stopTimer();
+              session.active = false;
+              renderHome();
+              switchView('viewHome');
+            }
+          );
+        } else {
+          renderHome();
+          switchView('viewHome');
+        }
+      }
+
+      document.getElementById('btnLogoHome').addEventListener('click', goHomeSafely);
+      document.getElementById('btnNavHome').addEventListener('click', goHomeSafely);
+      document.getElementById('btnNavBank').addEventListener('click', function() {
+        if (session.active) {
+          showModal(
+            'Chuyển sang Ngân hàng 64 câu?',
+            'Lượt làm bài hiện tại sẽ dừng lại. Bạn muốn chuyển sang chế độ tra cứu không?',
+            'Chuyển sang',
+            function() {
+              stopTimer();
+              session.active = false;
+              renderBank();
+              switchView('viewBank');
+            }
+          );
+        } else {
+          renderBank();
+          switchView('viewBank');
+        }
+      });
+
+      document.getElementById('modePracticeBtn').addEventListener('click', function() {
+        config.mode = 'practice';
+        updateSetupUI();
+      });
+      document.getElementById('modeExamBtn').addEventListener('click', function() {
+        config.mode = 'exam';
+        updateSetupUI();
+      });
+
+      document.querySelectorAll('.topic-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          config.topic = btn.getAttribute('data-topic');
+          updateSetupUI();
+        });
+      });
+
+      document.getElementById('selectCount').addEventListener('change', function(e) {
+        config.count = e.target.value;
+      });
+      document.getElementById('chkShuffleQ').addEventListener('change', function(e) {
+        config.shuffleQ = e.target.checked;
+      });
+      document.getElementById('chkShuffleOpt').addEventListener('change', function(e) {
+        config.shuffleOpt = e.target.checked;
+      });
+
+      document.getElementById('btnStartQuiz').addEventListener('click', function() {
+        startQuiz(null);
+      });
+      document.getElementById('btnQuickAll').addEventListener('click', function() {
+        config.topic = 'all';
+        config.count = 'all';
+        updateSetupUI();
+        document.getElementById('selectCount').value = 'all';
+        startQuiz(null);
+      });
+
+      document.getElementById('btnClearHistory').addEventListener('click', function() {
+        showModal(
+          'Xóa toàn bộ tiến độ & lịch sử?',
+          'Thao tác này sẽ đặt lại số câu đã nắm vững, danh sách câu sai và lịch sử điểm số trên trình duyệt này.',
+          'Xóa ngay',
+          function() {
+            savedProgress = { masteredIds: [], wrongIds: [], history: [] };
+            saveProgress();
+            renderHome();
+          }
+        );
+      });
+
+      // Quiz controls
+      document.getElementById('btnFlagQuestion').addEventListener('click', function() {
+        session.flags[session.currentIndex] = !session.flags[session.currentIndex];
+        renderQuestion();
+        renderNavGrid();
+      });
+
+      document.getElementById('btnPrevQ').addEventListener('click', function() {
+        if (session.currentIndex > 0) {
+          session.currentIndex -= 1;
+          renderQuestion();
+          renderNavGrid();
+        }
+      });
+
+      document.getElementById('btnNextQ').addEventListener('click', function() {
+        if (session.currentIndex < session.questions.length - 1) {
+          session.currentIndex += 1;
+          renderQuestion();
+          renderNavGrid();
+        } else {
+          requestFinishQuiz();
+        }
+      });
+
+      document.getElementById('btnFinishQuiz').addEventListener('click', requestFinishQuiz);
+      document.getElementById('btnToggleNavMobile').addEventListener('click', function() {
+        document.getElementById('quizNavPanel').classList.toggle('hidden');
+      });
+
+      // Result controls
+      document.getElementById('btnRetrySame').addEventListener('click', function() {
+        startQuiz(null);
+      });
+      document.getElementById('btnRetryWrong').addEventListener('click', function() {
+        const wrongOrigIds = [];
+        session.questions.forEach(function(q, idx) {
+          if (session.answers[idx] !== q.correctKey) {
+            wrongOrigIds.push(q.id);
+          }
+        });
+        const wrongPool = RAW_QUESTIONS.filter(function(q) {
+          return wrongOrigIds.indexOf(q.id) !== -1;
+        });
+        if (wrongPool.length > 0) {
+          startQuiz(wrongPool);
+        }
+      });
+      document.getElementById('btnBackHome').addEventListener('click', function() {
+        renderHome();
+        switchView('viewHome');
+      });
+
+      document.querySelectorAll('.rev-filter-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          session.reviewFilter = btn.getAttribute('data-review-filter');
+          updateReviewFilterButtons();
+          renderReviewList();
+        });
+      });
+
+      // Bank controls
+      document.getElementById('bankSearch').addEventListener('input', renderBank);
+      document.getElementById('bankTopicFilter').addEventListener('change', renderBank);
+      document.getElementById('chkShowBankAnswers').addEventListener('change', renderBank);
+
+      // Modal controls
+      document.getElementById('btnModalCancel').addEventListener('click', hideModal);
+      document.getElementById('btnModalConfirm').addEventListener('click', function() {
+        const cb = modalCallback;
+        hideModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      // Keyboard shortcuts during quiz
+      document.addEventListener('keydown', function(e) {
+        if (!session.active) return;
+        if (!document.getElementById('modalOverlay').classList.contains('hidden')) return;
+        const keyMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D' };
+        const k = e.key.toLowerCase();
+        if (keyMap[k]) {
+          selectOption(keyMap[k]);
+        } else if (e.key === 'ArrowRight') {
+          if (session.currentIndex < session.questions.length - 1) {
+            session.currentIndex += 1;
+            renderQuestion();
+            renderNavGrid();
+          }
+        } else if (e.key === 'ArrowLeft') {
+          if (session.currentIndex > 0) {
+            session.currentIndex -= 1;
+            renderQuestion();
+            renderNavGrid();
+          }
+        }
+      });
+    }
+
+    // Boot
+    loadProgress();
+    initEvents();
+    updateSetupUI();
+    renderHome();
+  </script>
+</body>
+</html>
